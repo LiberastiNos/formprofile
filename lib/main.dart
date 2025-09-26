@@ -11,8 +11,12 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int? _selectedValue; // added to fix undefined variable
-
+  int? _selectedValue;
+  bool _isOlahraga = false;
+  bool _isMusik = false;
+  bool _isMembaca = false;
+  bool _isBermainGame = false;
+  bool _isChecked = false;
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -39,12 +43,12 @@ class _MyAppState extends State<MyApp> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextField(
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 hintText: "Nama Lengkap",
               ),
             ),
-            const SizedBox(height: 20), // 20px space
+            const SizedBox(height: 20),
             const Text("Jenis Kelamin: "),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -80,7 +84,62 @@ class _MyAppState extends State<MyApp> {
                 ),
               ],
             ),
-            // continue here
+            const SizedBox(height: 20),
+            const Text("Hobi: "),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CheckboxListTile(
+                  title:  const Text("Olahraga"),
+                  value: _isOlahraga,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      _isOlahraga = value ?? false;
+                    });
+                  },
+                  controlAffinity: ListTileControlAffinity.trailing,
+                ),
+                CheckboxListTile(
+                  title:  const Text("Musik"),
+                  value: _isMusik,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      _isMusik = value ?? false;
+                    });
+                  },
+                  controlAffinity: ListTileControlAffinity.trailing,
+                ),
+                CheckboxListTile(
+                  title:  const Text("Membaca"),
+                  value: _isMembaca,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      _isMembaca = value ?? false;
+                    });
+                  },
+                  controlAffinity: ListTileControlAffinity.trailing,
+                ),
+                CheckboxListTile(
+                  title:  const Text("Bermain Game"),
+                  value: _isBermainGame,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      _isBermainGame = value ?? false;
+                    });
+                  },
+                  controlAffinity: ListTileControlAffinity.trailing,
+                ),
+              ],
+            ),
+            SwitchListTile(
+                title: const Text("Saya menyetujui Syarat dan Ketentuan"),
+                value: _isChecked,
+                onChanged: (bool newValue) {
+                    setState((){
+                        _isChecked = newValue;  
+                    });
+                },
+            ),
           ],
         ),
       ),
