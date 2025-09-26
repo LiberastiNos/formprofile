@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: MyApp(),
+  ));
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
   @override
-  State<MyApp> createState() => _MyAppState();
+  _MyAppState createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
@@ -17,6 +19,9 @@ class _MyAppState extends State<MyApp> {
   bool _isMembaca = false;
   bool _isBermainGame = false;
   bool _isChecked = false;
+  String _nama = "";
+  String _gender = "";
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -32,17 +37,26 @@ class _MyAppState extends State<MyApp> {
               tooltip: 'Refresh',
               onPressed: () {
                 setState(() {
-                  /* just refresh */
+                  _selectedValue = null;
+                  _isOlahraga = false;
+                  _isMusik = false;
+                  _isMembaca = false;
+                  _isBermainGame = false;
+                  _isChecked = false;
+                  _nama = "";
+                  _gender = "";
                 });
               },
             ),
           ],
         ),
-        // TextField, add controller later
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextField(
+              onChanged: (value) {
+                _nama = value;
+              },
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 hintText: "Nama Lengkap",
@@ -61,6 +75,7 @@ class _MyAppState extends State<MyApp> {
                       onChanged: (value) {
                         setState(() {
                           _selectedValue = value;
+                          _gender = "Laki-Laki";
                         });
                       },
                     ),
@@ -76,6 +91,7 @@ class _MyAppState extends State<MyApp> {
                       onChanged: (value) {
                         setState(() {
                           _selectedValue = value;
+                          _gender = "Perempuan";
                         });
                       },
                     ),
@@ -90,7 +106,7 @@ class _MyAppState extends State<MyApp> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CheckboxListTile(
-                  title:  const Text("Olahraga"),
+                  title: const Text("Olahraga"),
                   value: _isOlahraga,
                   onChanged: (bool? value) {
                     setState(() {
@@ -100,7 +116,7 @@ class _MyAppState extends State<MyApp> {
                   controlAffinity: ListTileControlAffinity.trailing,
                 ),
                 CheckboxListTile(
-                  title:  const Text("Musik"),
+                  title: const Text("Musik"),
                   value: _isMusik,
                   onChanged: (bool? value) {
                     setState(() {
@@ -110,7 +126,7 @@ class _MyAppState extends State<MyApp> {
                   controlAffinity: ListTileControlAffinity.trailing,
                 ),
                 CheckboxListTile(
-                  title:  const Text("Membaca"),
+                  title: const Text("Membaca"),
                   value: _isMembaca,
                   onChanged: (bool? value) {
                     setState(() {
@@ -120,7 +136,7 @@ class _MyAppState extends State<MyApp> {
                   controlAffinity: ListTileControlAffinity.trailing,
                 ),
                 CheckboxListTile(
-                  title:  const Text("Bermain Game"),
+                  title: const Text("Bermain Game"),
                   value: _isBermainGame,
                   onChanged: (bool? value) {
                     setState(() {
@@ -132,14 +148,54 @@ class _MyAppState extends State<MyApp> {
               ],
             ),
             SwitchListTile(
-                title: const Text("Saya menyetujui Syarat dan Ketentuan"),
-                value: _isChecked,
-                onChanged: (bool newValue) {
-                    setState((){
-                        _isChecked = newValue;  
-                    });
-                },
+              title: const Text("Saya menyetujui Syarat dan Ketentuan"),
+              value: _isChecked,
+              onChanged: (bool newValue) {
+                setState(() {
+                  _isChecked = newValue;
+                });
+              },
             ),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _isChecked
+                        ? () {
+                            List<String> hobbies = [];
+                            if (_isOlahraga) hobbies.add("Olahraga");
+                            if (_isMusik) hobbies.add("Musik");
+                            if (_isMembaca) hobbies.add("Membaca");
+                            if (_isBermainGame) hobbies.add("Bermain Game");
+
+                            String hobbyText = hobbies.isNotEmpty ? hobbies.join(", ") : "Tidak ada";
+                            String syaratText = _isChecked ? "Ya" : "Tidak";
+
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: const Text("Data Profil Anda"),
+                                  content: Text(
+                                      "Nama: $_nama\nJenis Kelamin: $_gender\nHobi: $hobbyText\nMenyetujui Syarat: $syaratText"),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: const Text("Tutup"),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          }
+                        : null,
+                    child: const Text("Submit"),
+                  ),
+                )
+              ],
+            )
           ],
         ),
       ),
